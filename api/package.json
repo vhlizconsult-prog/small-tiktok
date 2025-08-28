@@ -1,0 +1,14 @@
+{
+  "name": "clipwave-api",
+  "version": "1.0.0",
+  "description": "Azure Functions for Small TikTok",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@azure/storage-blob": "^12.24.0",
+    "@azure/data-tables": "^13.3.0",
+    "uuid": "^9.0.1"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "navigationFallback": {
+    "rewrite": "/frontend/index.html",
+    "exclude": [
+      "/api/*",
+      "/*.css",
+      "/*.js",
+      "/*.png",
+      "/*.jpg",
+      "/*.svg"
+    ]
+  },
+  "routes": [
+    {
+      "route": "/creator/*",
+      "allowedRoles": [
+        "creator"
+      ]
+    },
+    {
+      "route": "/api/GetSasUpload",
+      "allowedRoles": [
+        "creator"
+      ]
+    },
+    {
+      "route": "/api/FinalizeUpload",
+      "allowedRoles": [
+        "creator"
+      ]
+    },
+    {
+      "route": "/api/PostComment",
+      "allowedRoles": [
+        "authenticated"
+      ]
+    },
+    {
+      "route": "/api/RateVideo",
+      "allowedRoles": [
+        "authenticated"
+      ]
+    }
+  ],
+  "auth": {
+    "identityProviders": {
+      "github": {
+        "registration": {
+          "openIdIssuer": "https://github.com",
+          "clientIdSettingName": "GITHUB_CLIENT_ID",
+          "clientSecretSettingName": "GITHUB_CLIENT_SECRET"
+        }
+      },
+      "google": {
+        "registration": {
+          "clientIdSettingName": "GOOGLE_CLIENT_ID",
+          "clientSecretSettingName": "GOOGLE_CLIENT_SECRET"
+        }
+      }
+    }
+  },
+  "responseOverrides": {
+    "401": {
+      "redirect": "/.auth/login",
+      "statusCode": 302
+    }
+  },
+  "globalHeaders": {
+    "Cache-Control": "public, max-age=3600"
+  }
+}

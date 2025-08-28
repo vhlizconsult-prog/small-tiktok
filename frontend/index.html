@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Small TikTok — lightweight video sharing</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🎬 Small TikTok</div>
+    <nav>
+      <button id="loginBtn" class="btn">Sign in</button>
+      <button id="logoutBtn" class="btn outline hidden">Sign out</button>
+      <a href="/creator/" id="creatorLink" class="btn accent hidden">Creator Studio</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Fresh clips. Simple, scalable stack.</h1>
+      <p>Browse the latest uploads, search by title or genre, and rate/comment.</p>
+      <div class="searchbar">
+        <input id="searchInput" placeholder="Search title or genre…" />
+        <button id="searchBtn" class="btn">Search</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Latest videos</h2>
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+
+  <template id="cardTpl">
+    <article class="card">
+      <img class="thumb" alt="thumbnail" />
+      <div class="meta">
+        <h3 class="title"></h3>
+        <p class="small">
+          <span class="genre"></span> • <span class="age"></span>
+        </p>
+        <p class="small">By <span class="publisher"></span></p>
+        <div class="actions">
+          <button class="btn play">Play</button>
+          <button class="btn outline comment">Comments</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="playerDlg">
+    <video id="player" controls playsinline></video>
+    <div class="dlg-actions">
+      <button class="btn outline" id="closePlayer">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="commentsDlg">
+    <div class="comments-container">
+      <h3 id="commentsTitle">Comments</h3>
+      <div id="commentsList"></div>
+      <div class="comment-form">
+        <textarea id="commentText" placeholder="Write a comment…"></textarea>
+        <div class="row">
+          <label>Rating: <input id="ratingInput" type="number" min="1" max="5" value="5"/></label>
+          <button id="postCommentBtn" class="btn">Post</button>
+        </div>
+      </div>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn outline" id="closeComments">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Creator Studio (hidden route) -->
+  <section id="creatorStudio" class="creator hidden">
+    <h2>Creator Studio</h2>
+    <p>Upload MP4 only (H.264/AAC). A thumbnail will be captured from the first frame.</p>
+    <form id="uploadForm">
+      <div class="row"><label>Title <input id="title" required></label></div>
+      <div class="row"><label>Publisher <input id="publisher" required></label></div>
+      <div class="row"><label>Producer <input id="producer" required></label></div>
+      <div class="row"><label>Genre <input id="genre" required></label></div>
+      <div class="row"><label>Age rating <input id="age" placeholder="e.g., U, PG, 12, 15, 18" required></label></div>
+      <div class="row"><input id="videoFile" type="file" accept="video/mp4" required></div>
+      <button class="btn accent" type="submit">Upload</button>
+    </form>
+  </section>
+
+</body>
+</html>
